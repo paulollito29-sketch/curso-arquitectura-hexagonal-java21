@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: curso-hexagonal-java21
+  profiles:
+    default: dev
+  # Habilitación de Virtual Threads (Project Loom) en Spring Boot 3 + Java 21
+  threads:
+    virtual:
+      enabled: true
+
+server:
+  port: 8080
+  shutdown: graceful
+
+# Documentación OpenAPI / Swagger UI
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    operationsSorter: method
+    tagsSorter: alpha
+  api-docs:
+    path: /v3/api-docs
+
+# Métricas y Salud de Spring Boot Actuator
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always

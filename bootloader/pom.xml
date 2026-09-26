@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.curso.hexagonal</groupId>
+        <artifactId>curso-arquitectura-hexagonal-java21</artifactId>
+        <version>1.0.0</version>
+    </parent>
+
+    <artifactId>bootloader</artifactId>
+    <packaging>jar</packaging>
+
+    <name>Módulo 4: Bootloader y Ensamblado</name>
+    <description>
+        Punto de entrada de Spring Boot (@SpringBootApplication), configuración de beans,
+        inyección desacoplada, perfiles de ejecución, migraciones Flyway y pruebas arquitectónicas con ArchUnit.
+    </description>
+
+    <dependencies>
+        <!-- Ensambla todas las capas -->
+        <dependency>
+            <groupId>com.curso.hexagonal</groupId>
+            <artifactId>domain</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.curso.hexagonal</groupId>
+            <artifactId>application</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.curso.hexagonal</groupId>
+            <artifactId>infrastructure</artifactId>
+        </dependency>
+
+        <!-- Flyway para migraciones de esquema en PostgreSQL -->
+        <dependency>
+            <groupId>org.flywaydb</groupId>
+            <artifactId>flyway-core</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.flywaydb</groupId>
+            <artifactId>flyway-database-postgresql</artifactId>
+        </dependency>
+
+        <!-- Spring Boot Actuator para observabilidad y salud del servicio -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-actuator</artifactId>
+        </dependency>
+
+        <!-- Testing integral con Spring Boot Test -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- ArchUnit para pruebas de cumplimiento de reglas de Arquitectura Hexagonal -->
+        <dependency>
+            <groupId>com.tngtech.archunit</groupId>
+            <artifactId>archunit-junit5</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!-- Plugin para empaquetar el Fat JAR ejecutable de Spring Boot -->
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>repackage</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+</project>

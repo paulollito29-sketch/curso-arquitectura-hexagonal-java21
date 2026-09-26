@@ -1,0 +1,19 @@
+spring:
+  config:
+    activate:
+      on-profile: dev
+
+  # En perfil de desarrollo utilizamos adaptadores en memoria
+  # y desactivamos Flyway para máxima agilidad sin bases de datos externas
+  flyway:
+    enabled: false
+
+  jpa:
+    hibernate:
+      ddl-auto: none
+    open-in-view: false
+
+logging:
+  level:
+    com.curso.hexagonal: DEBUG
+    org.springframework.web: INFO

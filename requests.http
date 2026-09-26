@@ -1,0 +1,101 @@
+### ==============================================================================
+### CURSO DE ARQUITECTURA HEXAGONAL Y JAVA 21: COLECCIÓN HTTP (requests.http)
+### Utilizable desde IntelliJ IDEA, VS Code (REST Client) o Cursor.
+### ==============================================================================
+
+@baseUrl = http://localhost:8080/api/v1/orders
+@customerId = 550e8400-e29b-41d4-a716-446655440000
+
+### 1. Crear un Nuevo Pedido Exitosamente (201 Created)
+# @name createOrder
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "customerId": "{{customerId}}",
+  "items": [
+    {
+      "sku": "LAPTOP-PRO-16",
+      "productName": "MacBook Pro 16 M3 Max",
+      "unitPrice": 2499.99,
+      "currency": "USD",
+      "quantity": 1
+    },
+    {
+      "sku": "MOUSE-ERG-01",
+      "productName": "Logitech MX Master 3S",
+      "unitPrice": 99.90,
+      "currency": "USD",
+      "quantity": 2
+    }
+  ]
+}
+
+### Guardar el ID de la orden creada de la respuesta anterior
+@createdOrderId = {{createOrder.response.body.orderId}}
+
+### 2. Consultar el Pedido por ID (200 OK)
+GET {{baseUrl}}/{{createdOrderId}}
+Accept: application/json
+
+### 3. Listar Todos los Pedidos (200 OK)
+GET {{baseUrl}}
+Accept: application/json
+
+### 4. Pagar el Pedido Exitosamente (200 OK)
+POST {{baseUrl}}/{{createdOrderId}}/pay
+Content-Type: application/json
+
+{
+  "paymentMethodToken": "tok_visa_valid"
+}
+
+### 5. Intentar Pagar un Pedido ya Pagado (409 Conflict con RFC 7807 ProblemDetail)
+POST {{baseUrl}}/{{createdOrderId}}/pay
+Content-Type: application/json
+
+{
+  "paymentMethodToken": "tok_visa_valid"
+}
+
+### 6. Intentar Cancelar un Pedido ya Pagado (409 Conflict)
+POST {{baseUrl}}/{{createdOrderId}}/cancel
+Content-Type: application/json
+
+{
+  "reason": "El cliente desea cancelar el pedido"
+}
+
+### 7. Intentar Crear un Pedido con Stock Insuficiente (422 Unprocessable Entity)
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "customerId": "{{customerId}}",
+  "items": [
+    {
+      "sku": "NO-STOCK-GPU-5090",
+      "productName": "NVIDIA RTX 5090 Ti",
+      "unitPrice": 1999.00,
+      "currency": "USD",
+      "quantity": 1
+    }
+  ]
+}
+
+### 8. Intentar Crear un Pedido con Datos Inválidos (400 Bad Request)
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "customerId": "",
+  "items": []
+}
+
+### 9. Actuator: Consultar la Salud de la Aplicación y Virtual Threads
+GET http://localhost:8080/actuator/health
+Accept: application/json
+
+### 10. Swagger / OpenAPI 3: Especificación JSON de la API
+GET http://localhost:8080/v3/api-docs
+Accept: application/json
