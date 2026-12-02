@@ -1,7 +1,5 @@
 # Curso Completo de Arquitectura Hexagonal y Java 21 con Spring Boot 3
 
-[![CI & QA Verification](https://github.com/paulollito29-sketch/curso-arquitectura-hexagonal-java21/actions/workflows/ci-qa.yml/badge.svg)](https://github.com/paulollito29-sketch/curso-arquitectura-hexagonal-java21/actions/workflows/ci-qa.yml)
-
 > **Proyecto Empresarial de Referencia y Material Educativo Exhaustivo**  
 > Aprende a construir sistemas de software desacoplados, mantenibles y de alto rendimiento utilizando **Arquitectura Hexagonal (Ports and Adapters)**, **Domain-Driven Design (DDD)** y las características más modernas de **Java 21** sobre **Spring Boot 3**.
 
@@ -101,7 +99,6 @@ Para forzar el aislamiento en tiempo de compilación, el proyecto está dividido
 
 ```
 curso-arquitectura-hexagonal-java21/
-├── .github/workflows/ci-qa.yml           # Pipeline CI/QA automático (Java 21 + ArchUnit)
 ├── pom.xml                               # Parent POM (Java 21, Spring Boot 3.3.4, BOM)
 ├── mvnw / mvnw.cmd                       # Maven Wrapper integrado
 ├── domain/                               # Módulo 1: Dominio 100% puro (0 dependencias)
