@@ -1,0 +1,61 @@
+name: CI & QA Verification (Java 21 + ArchUnit)
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  schedule:
+    # Daily QA verification at 08:00 America/Lima (13:00 UTC)
+    - cron: '0 13 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    name: Build, Unit, Integration & ArchUnit Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: 'maven'
+
+      - name: Grant execute permission for Maven Wrapper
+        run: chmod +x mvnw
+
+      - name: Run full Maven test suite (Unit, REST, Integration & ArchUnit)
+        run: ./mvnw clean test -B
+
+      - name: Publish QA Test Summary
+        if: always()
+        shell: bash
+        run: |
+          echo "## QA Test Suite Summary" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "| Module / Suite | Tests | Failures | Errors | Skipped |" >> "$GITHUB_STEP_SUMMARY"
+          echo "| :--- | :---: | :---: | :---: | :---: |" >> "$GITHUB_STEP_SUMMARY"
+          for report in $(find . -path "*/target/surefire-reports/TEST-*.xml" | sort); do
+            suite=$(basename "$report" .xml | sed 's/^TEST-//')
+            tests=$(grep -oE 'tests="[0-9]+"' "$report" | head -n1 | grep -oE '[0-9]+')
+            failures=$(grep -oE 'failures="[0-9]+"' "$report" | head -n1 | grep -oE '[0-9]+')
+            errors=$(grep -oE 'errors="[0-9]+"' "$report" | head -n1 | grep -oE '[0-9]+')
+            skipped=$(grep -oE 'skipped="[0-9]+"' "$report" | head -n1 | grep -oE '[0-9]+')
+            echo "| \`$suite\` | ${tests:-0} | ${failures:-0} | ${errors:-0} | ${skipped:-0} |" >> "$GITHUB_STEP_SUMMARY"
+          done
+
+      - name: Upload Surefire QA Reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: surefire-qa-reports
+          path: "**/target/surefire-reports/*.xml"
+          retention-days: 14

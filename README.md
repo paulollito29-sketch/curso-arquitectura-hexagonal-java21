@@ -1,5 +1,7 @@
 # Curso Completo de Arquitectura Hexagonal y Java 21 con Spring Boot 3
 
+[![CI & QA Verification](https://github.com/paulollito29-sketch/curso-arquitectura-hexagonal-java21/actions/workflows/ci-qa.yml/badge.svg)](https://github.com/paulollito29-sketch/curso-arquitectura-hexagonal-java21/actions/workflows/ci-qa.yml)
+
 > **Proyecto Empresarial de Referencia y Material Educativo Exhaustivo**  
 > Aprende a construir sistemas de software desacoplados, mantenibles y de alto rendimiento utilizando **Arquitectura Hexagonal (Ports and Adapters)**, **Domain-Driven Design (DDD)** y las características más modernas de **Java 21** sobre **Spring Boot 3**.
 
@@ -9,21 +11,21 @@
 
 Este repositorio contiene un curso estructurado en 8 capítulos con explicaciones teóricas detalladas, diagramas arquitectónicos, análisis de antipatrones y código de referencia 100% probado:
 
-1. 📖 **[Módulo 01: Fundamentos de Arquitectura Hexagonal y DDD](file:///Users/pauloespinoza/Documents/antigravity/silly-chandrasekhar/docs/modulo-01-fundamentos.md)**  
+1. 📖 **[Módulo 01: Fundamentos de Arquitectura Hexagonal y DDD](docs/modulo-01-fundamentos.md)**  
    *Origen histórico de Alistair Cockburn, metáfora de puertos y adaptadores, C4 Model y antipatrones destructivos (Anemic Domain Model, fugas de Spring).*
-2. 💎 **[Módulo 02: Modelado del Dominio Puro con Java 21](file:///Users/pauloespinoza/Documents/antigravity/silly-chandrasekhar/docs/modulo-02-dominio-puro.md)**  
+2. 💎 **[Módulo 02: Modelado del Dominio Puro con Java 21](docs/modulo-02-dominio-puro.md)**  
    *Dominio 100% aislado (0 dependencias), Value Objects inmutables con `record`, máquinas de estado con `sealed interface` y Pattern Matching exhaustivo.*
-3. ⚙️ **[Módulo 03: Puertos y Casos de Uso (Capa de Aplicación)](file:///Users/pauloespinoza/Documents/antigravity/silly-chandrasekhar/docs/modulo-03-capa-aplicacion.md)**  
+3. ⚙️ **[Módulo 03: Puertos y Casos de Uso (Capa de Aplicación)](docs/modulo-03-capa-aplicacion.md)**  
    *Puertos de entrada (Driving) y de salida (Driven), orquestación de casos de uso sin anotaciones de Spring, y DTOs de comando y respuesta.*
-4. 🔌 **[Módulo 04: Adaptadores Secundarios (Driven) y Persistencia Dual](file:///Users/pauloespinoza/Documents/antigravity/silly-chandrasekhar/docs/modulo-04-adaptadores-secundarios.md)**  
+4. 🔌 **[Módulo 04: Adaptadores Secundarios (Driven) y Persistencia Dual](docs/modulo-04-adaptadores-secundarios.md)**  
    *Persistencia dual (InMemory vs Spring Data JPA + PostgreSQL), mapeadores de entidad, migraciones con Flyway y llamadas con `RestClient` sobre Virtual Threads.*
-5. 🌐 **[Módulo 05: Adaptadores Primarios (Driving) y Exposición REST](file:///Users/pauloespinoza/Documents/antigravity/silly-chandrasekhar/docs/modulo-05-adaptadores-primarios.md)**  
+5. 🌐 **[Módulo 05: Adaptadores Primarios (Driving) y Exposición REST](docs/modulo-05-adaptadores-primarios.md)**  
    *Controladores Spring MVC desacoplados, Bean Validation en la frontera, errores estandarizados RFC 7807 (`ProblemDetail`) y OpenAPI Swagger.*
-6. 🚀 **[Módulo 06: Inyección de Dependencias, Configuración y Virtual Threads](file:///Users/pauloespinoza/Documents/antigravity/silly-chandrasekhar/docs/modulo-06-configuracion-y-virtual-threads.md)**  
+6. 🚀 **[Módulo 06: Inyección de Dependencias, Configuración y Virtual Threads](docs/modulo-06-configuracion-y-virtual-threads.md)**  
    *Ensamblador `bootloader`, cableado mediante `BeanConfiguration`, perfiles `dev`/`prod` y concurrencia masiva con Project Loom.*
-7. 🛡️ **[Módulo 07: Estrategia de Testing y Verificación Arquitectónica con ArchUnit](file:///Users/pauloespinoza/Documents/antigravity/silly-chandrasekhar/docs/modulo-07-estrategia-testing.md)**  
+7. 🛡️ **[Módulo 07: Estrategia de Testing y Verificación Arquitectónica con ArchUnit](docs/modulo-07-estrategia-testing.md)**  
    *Pirámide de pruebas, tests unitarios en milisegundos sin mocks, tests de integración y validación formal de arquitectura con ArchUnit.*
-8. 🧪 **[Módulo 08: Laboratorios Prácticos y Retos de Extensión (Labs)](file:///Users/pauloespinoza/Documents/antigravity/silly-chandrasekhar/docs/modulo-08-laboratorios-practicos.md)**  
+8. 🧪 **[Módulo 08: Laboratorios Prácticos y Retos de Extensión (Labs)](docs/modulo-08-laboratorios-practicos.md)**  
    *Retos guiados paso a paso: cupones de descuento, notificaciones por correo y reembolsos con soluciones completas.*
 
 ---
@@ -98,7 +100,8 @@ graph TD
 Para forzar el aislamiento en tiempo de compilación, el proyecto está dividido en cuatro módulos Maven:
 
 ```
-silly-chandrasekhar/
+curso-arquitectura-hexagonal-java21/
+├── .github/workflows/ci-qa.yml           # Pipeline CI/QA automático (Java 21 + ArchUnit)
 ├── pom.xml                               # Parent POM (Java 21, Spring Boot 3.3.4, BOM)
 ├── mvnw / mvnw.cmd                       # Maven Wrapper integrado
 ├── domain/                               # Módulo 1: Dominio 100% puro (0 dependencias)
@@ -148,7 +151,7 @@ Inicia el microservicio en **menos de 2 segundos** utilizando persistencia en me
 ```
 
 ### 4. Probar los Endpoints con `requests.http`
-Abre el archivo [requests.http](file:///Users/pauloespinoza/Documents/antigravity/silly-chandrasekhar/requests.http) desde IntelliJ IDEA, VS Code o Cursor para interactuar con la API:
+Abre el archivo [requests.http](requests.http) desde IntelliJ IDEA, VS Code o Cursor para interactuar con la API:
 - **Crear pedido**: `POST http://localhost:8080/api/v1/orders`
 - **Consultar pedido**: `GET http://localhost:8080/api/v1/orders/{orderId}`
 - **Pagar pedido**: `POST http://localhost:8080/api/v1/orders/{orderId}/pay`
